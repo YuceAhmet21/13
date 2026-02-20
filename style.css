@@ -1,0 +1,219 @@
+:root{
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.70);
+  --blue: #1976ff;
+  --blue2:#0d5bd6;
+  --good:#2ecc71;
+  --bad:#ff5a5f;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:url('bg-game.png') no-repeat center center fixed;
+  background-size:cover;
+  overflow:hidden;
+}
+
+.screen{ position:fixed; inset:0; display:flex; }
+.hidden{ display:none !important; }
+
+/* HOME */
+.home{ align-items:center; justify-content:center; }
+.card{
+  width:min(420px, 92vw);
+  padding:18px 14px;
+  border-radius:18px;
+  background:rgba(0,0,0,0.42);
+  backdrop-filter: blur(12px);
+  border:1px solid rgba(255,255,255,0.12);
+  text-align:center;
+}
+.app-title{ margin:0 0 10px; font-size:28px; letter-spacing:.4px; }
+.subtext{ margin-top:10px; font-size:13px; color:var(--muted); }
+
+.primary-btn{
+  width:100%;
+  border:none;
+  border-radius:14px;
+  padding:14px 14px;
+  font-size:18px;
+  font-weight:900;
+  color:white;
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  box-shadow:0 10px 22px rgba(0,0,0,0.35);
+  cursor:pointer;
+}
+.primary-btn:active{ transform:scale(0.98); }
+.primary-btn.small{ width:auto; min-width:120px; padding:12px 14px; font-size:16px; }
+
+.secondary-btn{
+  border:1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.10);
+  color:var(--text);
+  padding:12px 14px;
+  border-radius:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* GAME */
+.game{ flex-direction:column; align-items:stretch; justify-content:flex-start; background:rgba(0,0,0,0.18); backdrop-filter: blur(2px); }
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 10px 6px;
+}
+.topbar-left{ display:flex; gap:10px; align-items:center; }
+.badge{
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.12);
+  font-size:12px;
+  font-weight:900;
+}
+.round{ color:var(--muted); font-weight:800; font-size:13px; }
+.topbar-right{ display:flex; gap:8px; }
+.chip{
+  padding:8px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.38);
+  color:var(--text);
+  font-weight:900;
+  font-size:13px;
+}
+
+.main{
+  padding:6px 8px 10px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.table-wrap{
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.32);
+  backdrop-filter: blur(10px);
+}
+
+.score-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+.score-table th, .score-table td{
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  border-right:1px solid rgba(255,255,255,0.08);
+  padding:8px 4px;
+  text-align:center;
+  font-weight:900;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.score-table th:last-child, .score-table td:last-child{ border-right:none; }
+.score-table thead th{ background: rgba(0,0,0,0.45); font-size:12px; cursor:pointer; }
+.score-table tbody td{ cursor:pointer; }
+.score-table tfoot td{ background: rgba(0,0,0,0.50); font-size:13px; }
+
+.cell-muted{ color: rgba(255,255,255,0.45); font-weight:700; }
+.cell-locked{ opacity:0.55; cursor:not-allowed !important; }
+.leader{ color: var(--good); }
+.trailer{ color: var(--bad); }
+
+.hint{ font-size:12px; color: rgba(255,255,255,0.72); padding:0 4px; }
+
+/* Sheets */
+.backdrop{ position:fixed; inset:0; background: rgba(0,0,0,0.55); z-index:50; }
+.sheet{
+  position:fixed; left:0; right:0; bottom:0;
+  z-index:60;
+  border-top-left-radius:18px;
+  border-top-right-radius:18px;
+  background: rgba(18,18,18,0.95);
+  border-top:1px solid rgba(255,255,255,0.12);
+  padding:12px 12px 14px;
+  max-height:86vh;
+  overflow:auto;
+}
+.sheet-header{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.10);
+}
+.sheet-player{ font-size:16px; font-weight:950; }
+.sheet-sub{ font-size:12px; color: rgba(255,255,255,0.70); margin-top:2px; }
+.icon-btn{
+  width:34px; height:34px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  color:var(--text);
+  font-size:16px; font-weight:950;
+}
+.sheet-body{ padding-top:10px; display:flex; flex-direction:column; gap:12px; }
+.field{ display:flex; flex-direction:column; gap:6px; }
+.label{ font-size:12px; color: rgba(255,255,255,0.72); font-weight:900; }
+.input{
+  width:100%;
+  padding:12px 12px;
+  font-size:16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color:var(--text);
+  outline:none;
+}
+.mini-note{ font-size:11px; color: rgba(255,255,255,0.65); }
+
+.toggles{ display:grid; grid-template-columns: repeat(2,1fr); gap:8px; }
+.toggle{
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color:var(--text);
+  font-weight:950;
+  font-size:13px;
+}
+.toggle.wide{ grid-column: 1 / -1; }
+.toggle.on{ border-color: rgba(25,118,255,0.75); background: rgba(25,118,255,0.20); }
+
+.section-title{ font-size:12px; color: rgba(255,255,255,0.72); font-weight:950; margin-bottom:8px; }
+.finisher-row{ display:grid; grid-template-columns: repeat(2,1fr); gap:8px; }
+.finisher-btn{
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color:var(--text);
+  font-weight:950;
+  font-size:13px;
+}
+.finisher-btn.on{ border-color: rgba(255,255,255,0.38); background: rgba(255,255,255,0.18); }
+
+.sheet-footer{
+  display:flex; gap:10px;
+  padding-top:12px; border-top:1px solid rgba(255,255,255,0.10);
+  margin-top:10px;
+}
+.sheet-footer .secondary-btn{ flex:1; }
+.sheet-footer .primary-btn{ flex:1; }
+
+@media (max-width:430px){
+  .score-table th, .score-table td{ padding:7px 3px; font-size:12px; }
+  .chip{ padding:8px 9px; font-size:12px; }
+}
+
+
+.elden-btn { font-size: 12px !important; }

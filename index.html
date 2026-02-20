@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yazboz • Tekli 101</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HOME -->
+  <section id="homeScreen" class="screen home">
+    <div class="card">
+      <h1 class="app-title">Yazboz</h1>
+      <button class="primary-btn" id="btnStart">101 Okey (Tekli)</button>
+      <div class="subtext">4 Oyuncu • Silerli • En düşük toplam kazanır</div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="screen game hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="badge">Tekli</span>
+        <span class="round">El: <span id="roundNo">1</span></span>
+      </div>
+      <div class="topbar-right">
+        <button class="chip" id="btnUndo">Geri Al</button>
+        <button class="chip" id="btnMenu">Menü</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="table-wrap">
+        <table class="score-table" id="scoreTable">
+          <thead>
+            <tr id="nameRow"></tr>
+          </thead>
+          <tbody id="handsBody"></tbody>
+          <tfoot>
+            <tr id="totalRow"></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="hint">
+        Hücreye dokun → Taş gir. Kaydet → otomatik sıradaki oyuncuya geçer.
+      </div>
+    </main>
+  </section>
+
+  <!-- ENTRY SHEET -->
+  <div id="sheetBackdrop" class="backdrop hidden"></div>
+  <div id="entrySheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-header">
+      <div class="sheet-title">
+        <div class="sheet-player" id="sheetPlayerName">Oyuncu</div>
+        <div class="sheet-sub" id="sheetSub">El girişi</div>
+      </div>
+      <button class="icon-btn" id="btnCloseSheet" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="field">
+        <label class="label">TAŞ</label>
+        <input id="stoneInput" class="input" type="number" inputmode="numeric" min="0" placeholder="0"/>
+        <div class="mini-note" id="stoneLockNote"></div>
+      </div>
+
+      <div class="toggles">
+        <button class="toggle" id="tgCeza">CEZA +101</button>
+        <button class="toggle" id="tgKafa">KAFA -101</button>
+        <button class="toggle wide" id="tg800">Elden Biter (diğerleri +400)</button>
+      </div>
+
+      <div class="finisher">
+        <div class="section-title">El Bitir</div>
+        <div class="finisher-row">
+          <button class="finisher-btn" data-type="SILER">SİLER</button>
+          <button class="finisher-btn" data-type="OKEY">OKEY</button>
+          <button class="finisher-btn" data-type="ELDEN" class="finisher-btn elden-btn">Elden Okey</button>
+          <button class="finisher-btn" data-type="CIFT">ÇİFT</button>
+        </div>
+        <div class="mini-note">
+          Bitiren taş yazamaz 🔒 • ELDEN: diğerleri +800 • ÇİFT: sadece TAŞ ×2 (ceza/kafa/800 çarpılmaz)
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button class="secondary-btn" id="btnClear">Temizle</button>
+      <button class="primary-btn small" id="btnSave">Kaydet</button>
+    </div>
+  </div>
+
+  <!-- NAME SHEET -->
+  <div id="nameBackdrop" class="backdrop hidden"></div>
+  <div id="nameSheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-header">
+      <div class="sheet-title">
+        <div class="sheet-player">İsim Değiştir</div>
+        <div class="sheet-sub" id="nameSub">Oyuncu</div>
+      </div>
+      <button class="icon-btn" id="btnCloseName" aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label class="label">Yeni İsim</label>
+        <input id="nameInput" class="input" type="text" maxlength="12" placeholder="İsim"/>
+        <div class="mini-note">Boş olamaz • 12 karakter</div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="secondary-btn" id="btnCancelName">İptal</button>
+      <button class="primary-btn small" id="btnSaveName">Kaydet</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
